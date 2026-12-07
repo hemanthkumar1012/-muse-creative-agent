@@ -3,6 +3,7 @@
 A chat app where you describe an image or video in plain words, and an agent built on the **fal Agent SDK** makes it, asks when something is unclear, shows its work live, and lets you keep editing the result by chatting.
 
 - **Live app:** https://muse-creative-agent.vercel.app
+  - Currently in **demo mode**: my fal account has no credit, so fal locks it and real generations cannot run. Demo mode shows every flow with placeholder images. To run it live, set `FAL_KEY` (a key with Agent permission on an account with credit) and set `MOCK_AGENT=0`.
 - **Demo video:** _optional, add link here_
 - **Write-up:** [WRITEUP.md](./WRITEUP.md)
 
