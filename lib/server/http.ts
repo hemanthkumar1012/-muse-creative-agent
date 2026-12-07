@@ -39,6 +39,17 @@ export function friendlyError(err: unknown): { error: ViewError; retryable: bool
   if (e.name === "AbortError") {
     return { error: { message: "Stopped.", code: "aborted" }, retryable: true, status: 499 };
   }
+  if (raw.includes("locked")) {
+    return {
+      error: {
+        message:
+          "The fal account behind this app is locked because its credit balance is too low. Add credit at fal.ai/dashboard/billing and try again.",
+        code: "account_locked",
+      },
+      retryable: false,
+      status: 402,
+    };
+  }
   if (status === 403 || raw.includes("forbidden") || raw.includes("permission")) {
     return {
       error: {
