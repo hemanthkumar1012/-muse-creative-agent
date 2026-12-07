@@ -2,7 +2,7 @@
 
 A chat app where you describe an image or video in plain words, and an agent built on the **fal Agent SDK** makes it, asks when something is unclear, shows its work live, and lets you keep editing the result by chatting.
 
-- **Live app:** _add your Vercel link here_ (access code, if set: _add it here_)
+- **Live app:** https://muse-creative-agent.vercel.app
 - **Demo video:** _optional, add link here_
 - **Write-up:** [WRITEUP.md](./WRITEUP.md)
 
@@ -43,13 +43,13 @@ A chat app where you describe an image or video in plain words, and an agent bui
 
 ### Requirements
 
-- Node.js **22.22 or newer** (required by the fal Agent SDK)
+- Node.js **22.22 or newer** (required by the fal Agent SDK; Vercel uses Node 24)
 - A fal account with a little credit, and an API key created with the **AGENT** permission preset: https://fal.ai/dashboard/keys
 
 ### Run it locally
 
 ```bash
-git clone <this repo>
+git clone https://github.com/hemanthkumar1012/-muse-creative-agent.git muse-agent
 cd muse-agent
 npm install
 cp .env.example .env.local     # then put your key in FAL_KEY
