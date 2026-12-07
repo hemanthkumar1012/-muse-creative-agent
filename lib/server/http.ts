@@ -39,12 +39,22 @@ export function friendlyError(err: unknown): { error: ViewError; retryable: bool
   if (e.name === "AbortError") {
     return { error: { message: "Stopped.", code: "aborted" }, retryable: true, status: 499 };
   }
-  if (status === 401 || status === 403 || raw.includes("unauthorized") || raw.includes("forbidden")) {
+  if (status === 403 || raw.includes("forbidden") || raw.includes("permission")) {
     return {
       error: {
         message:
-          "fal rejected the API key. Check that FAL_KEY is correct and was created with the AGENT permission preset.",
-        code: "auth",
+          "The fal key works, but it is not allowed to use fal Agent. Create a key with the Agent (or Full access) permission and put it in FAL_KEY.",
+        code: "auth_permission",
+      },
+      retryable: false,
+      status: 403,
+    };
+  }
+  if (status === 401 || raw.includes("unauthorized")) {
+    return {
+      error: {
+        message: "fal did not accept the API key. Check that FAL_KEY holds the complete key (it can look like id:secret).",
+        code: "auth_invalid",
       },
       retryable: false,
       status: 401,
@@ -90,6 +100,11 @@ export function friendlyError(err: unknown): { error: ViewError; retryable: bool
 
 export function jsonError(err: unknown): Response {
   const { error, retryable, status } = friendlyError(err);
+  if (status >= 401 && status !== 499) {
+    // Log the upstream status and message (never the key) for the Vercel runtime logs.
+    const e = (err ?? {}) as ErrLike;
+    console.error("[api error]", errorStatus(err) ?? "-", e.name ?? "", e.message ?? "");
+  }
   return Response.json({ error, retryable }, { status });
 }
 
